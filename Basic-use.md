@@ -44,8 +44,15 @@ The `adl_openFile()` function returns zero when file was successfully loaded. Ot
 Now, when you have initialized the library and loaded the file, you can begin the playing of it:
 ```c
 short buffer[4096];
-int samples_count = 4096;
-samples_count = adl_play(midi_player, samples_count, buffer);
+int samples_count = 0;
+do
+{
+    samples_count = adl_play(midi_player, 4096, buffer);
+    if (samples_count > 0)
+    {
+        /* do something with the generated chunk */
+    }
+} while (samples_count <= 0);
 ```
 The `adl_play()` function receiving three arguments: instance of the library, count of 16-bit PCM samples (must be multiple to two!) and the pointer to buffer that you are writing. In result, you will have 2048 16-bit PCM stereo frames. One frame contains two samples.
 
