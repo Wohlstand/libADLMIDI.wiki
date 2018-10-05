@@ -63,6 +63,6 @@ After you have completed your work with the library, you can close it:
 adl_close(midi_player);
 ```
 
-**Important note 1:** Library is NOT thread-safe. You are able to use only one instance in one thread. You are able to run multiple instance of library in different threads, but never call library's functions with giving the same instance from different threads! You can use mutexes to synchronize access to each instance of the library.
+**Important note 1:** Library is NOT thread-safe. You are able to use an instance only in one thread at a time. You are able to run multiple instances of the player each in a thread of their own, but never call library's functions with the same instance from concurrent threads! You can use mutexes to synchronize access to each instance of the library.
 
 To compile your program with using libADLMIDI, you must to link the `ADLMIDI` (libADLMIDI.a, ADLMIDI.lib, libADLMIDI.so, or libADLMIDI.dylib). In GCC/Clang compilers it's will be `-lADLMIDI`. Be sure the library is installed into the system, or you need to pass the include path through `-I` compiler flag and the library link path through `-L` compiler flag. When you are building the C program, in some cases you will also need to link `m` and `stdc++`. If no linking errors occurred, then everything is fine.
