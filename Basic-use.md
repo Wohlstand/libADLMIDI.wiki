@@ -17,7 +17,7 @@ midi_player = adl_init(44100);
 ```
 Where `44100` - is the output sample rate in Hertz of the stream you will receive from the library. 
 
-**Tip:** If you wish to change it in a middle of library tun, you need to free the instance by the `adl_close(midi_player);` call and then call `adl_init()` again, but instead of 44100 give any other value you want.
+**Tip:** If you wish to change it in a middle of library run, you need to free the instance by the `adl_close(midi_player);` call and then call `adl_init()` again, but instead of 44100 give any other value you want.
 
 Since you have initialized the library, you must to check, is it was initialized correctly, or something was happen:
 ```c
